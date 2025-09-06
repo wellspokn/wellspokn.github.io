@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>WELLSPOKN - AI English Studio</title>
+  <link rel="icon" href="media/wellspokn.jpg" type="image/jpeg" />
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.39.6/dist/umd/supabase.min.js"></script>
+
+  <!-- Google Fonts & Font Awesome for a stylish look -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <style>
+    /* === "MODERN AI ASSISTANT" THEME === */
+    :root {
+        --brand-primary: #1a237e;  /* Deep Indigo */
+        --brand-secondary: #283593; /* Lighter Indigo */
+        --accent-primary: #4caf50; /* Vibrant Green */
+        --accent-secondary: #66bb6a; /* Lighter Green */
+        --bg-main: #f4f7fc;       /* Light Gray-Blue Background */
+        --bg-app: #ffffff;
+        --text-dark: #2c3e50;
+        --text-light: #ffffff;
+        --text-muted: #6b7280;
+        --border-color: #e5e7eb;
+        --shadow-color: rgba(0, 0, 0, 0.1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background-color: var(--bg-main);
+      color: var(--text-dark);
+      overflow-x: hidden;
+      line-height: 1.6;
+    }
+
+    .page-wrapper {
+      display: flex;
+      min-height: 100vh;
+      width: 100%;
+    }
+
+    /* --- LEFT BRANDING COLUMN --- */
+    .brand-column {
+      flex-basis: 40%;
+      background: linear-gradient(to bottom right, var(--brand-primary), var(--brand-secondary));
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      color: var(--text-light);
+      padding: 40px;
+    }
+
+    .logo-container {
+      margin-bottom: 20px;
+    }
+    .logo-container img {
+      width: 130px;
+      height: 130px;
+      border-radius: 50%;
+      border: 4px solid rgba(255, 255, 255, 0.5);
+      box-shadow: 0 5px 25px rgba(0,0,0,0.3);
+      animation: rotate 10s linear infinite;
+    }
+    @keyframes rotate {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    
+    .brand-column h1 {
+      font-size: 3rem;
+      font-weight: 700;
+      text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+      margin: 20px 0 10px 0;
+      line-height: 1.2;
+    }
+    .brand-column .tagline {
+      font-size: 1.1rem;
+      font-weight: 400;
+      opacity: 0.9;
+    }
+
+    /* --- RIGHT APP COLUMN --- */
+    .app-column {
+      flex-grow: 1;
+      padding: 50px;
+      background-color: var(--bg-app);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .app-main {
+      max-width: 600px;
+      width: 100%;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    /* --- UI ELEMENTS --- */
+    input, textarea {
+      width: 100%;
+      padding: 15px;
+      font-size: 1rem;
+      font-family: 'Poppins', sans-serif;
+      margin-bottom: 25px;
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      background-color: var(--bg-main);
+      transition: all 0.2s ease;
+    }
+    input:focus, textarea:focus {
+      outline: none;
+      border-color: var(--brand-primary);
+      box-shadow: 0 0 0 3px rgba(26, 35, 126, 0.2);
+    }
+
+    textarea {
+      height: 150px;
+      resize: vertical;
+    }
+
+    .button-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 15px;
+      margin-bottom: 25px;
+    }
+
+    .button {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 15px;
+      font-size: 1rem;
+      font-weight: 600;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.2s ease-in-out;
+      box-shadow: 0 2px 5px var(--shadow-color);
+    }
+    .button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 15px var(--shadow-color);
+    }
+
+    .btn-primary {
+      background-color: var(--accent-primary);
+      color: var(--text-light);
+    }
+    .btn-primary:hover {
+      background-color: var(--accent-secondary);
+    }
+
+    .btn-secondary {
+      background-color: #e0e0e0;
+      color: var(--text-dark);
+    }
+    .btn-secondary:hover {
+      background-color: #d1d1d1;
+    }
+
+    .btn-mic-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 15px;
+    }
+
+    /* Responsive Design */
+    @media (max-width: 992px) {
+      .page-wrapper {
+        flex-direction: column;
+      }
+      .brand-column {
+        flex-basis: auto;
+        height: 300px;
+      }
+      .app-column {
+        padding: 40px 30px;
+      }
+    }
+
+    @media (max-width: 576px) {
+        .brand-column h1 {
+            font-size: 2.5rem;
+        }
+        .button-grid {
+            grid-template-columns: 1fr;
+        }
+        .btn-mic-grid {
+            grid-template-columns: 1fr;
+        }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="page-wrapper">
+    <!-- LEFT BRANDING COLUMN -->
+    <div class="brand-column">
+        <div class="logo-container">
+            <img src="media/wellspokn.jpg" alt="WELLSPOKN Logo">
+        </div>
+        <h1>WELLSPOKN</h1>
+        <p class="tagline">SPOKEN ENGLISH STUDIO</p>
+    </div>
+
+    <!-- RIGHT APP COLUMN -->
+    <div class="app-column">
+      <main class="app-main">
+        
+        <input id="userInput" type="text" placeholder="Type your question or say 'define apple'">
+
+        <div class="button-grid">
+          <button id="askButton" class="button btn-primary"><i class="fas fa-paper-plane"></i> ASK ME</button>
+          <button id="clearButton" class="button btn-secondary"><i class="fas fa-times"></i> CLEAR</button>
+          <button id="stopButton" class="button btn-secondary"><i class="fas fa-stop"></i> STOP</button>
+        </div>
+
+        <textarea id="output" readonly placeholder="AI will respond here..."></textarea>
+
+        <div class="btn-mic-grid">
+          <button id="micOn" class="button"><i class="fas fa-microphone"></i> Mic ON</button>
+          <button id="micOff" class="button"><i class="fas fa-microphone-slash"></i> Mic OFF</button>
+        </div>
+
+      </main>
+    </div>
+  </div>
+
+  <script>
+    // YOUR JAVASCRIPT IS PERFECT AND REMAINS UNCHANGED.
+    // It will work with the new design because all the element IDs are the same.
+    const askButton = document.getElementById('askButton');
+    const stopButton = document.getElementById('stopButton');
+    const micOn = document.getElementById('micOn');
+    const micOff = document.getElementById('micOff');
+    const clearButton = document.getElementById('clearButton');
+    const outputBox = document.getElementById('output');
+    const inputBox = document.getElementById('userInput');
+
+    const openRouterKey = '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';
+    const deepgramKey = '5c22607088a9602c3cb254b64738617d0a9ec628';
+    const merriamKey = 'c457a872-2ae5-4617-ab15-b153a0a9b54d';
+
+    let currentAudio = null;
+
+    async function speakText(text) {
+      const res = await fetch("https://api.deepgram.com/v1/speak?model=aura-asteria-en", {
+        method: "POST",
+        headers: {
+          "Authorization": `Token ${deepgramKey}`,
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({ text })
+      });
+
+      const blob = await res.blob();
+      const audioUrl = URL.createObjectURL(blob);
+      if (currentAudio) currentAudio.pause();
+      currentAudio = new Audio(audioUrl);
+      currentAudio.play();
+    }
+
+    stopButton.onclick = () => {
+      if (currentAudio) {
+        currentAudio.pause();
+        currentAudio.currentTime = 0;
+      }
+    };
+
+    clearButton.onclick = () => {
+      inputBox.value = "";
+      outputBox.value = "";
+    };
+
+    function canAskToday() {
+      const today = new Date().toISOString().split('T')[0];
+      const data = JSON.parse(localStorage.getItem("chatUsageMain") || "{}");
+
+      if (data.date !== today) {
+        data.date = today;
+        data.count = 0;
+      }
+
+      if (data.count >= 5) {
+        alert("You've reached your daily limit of 5 chats. Please upgrade to continue.");
+        return false;
+      }
+
+      data.count += 1;
+      localStorage.setItem("chatUsageMain", JSON.stringify(data));
+      return true;
+    }
+
+    askButton.onclick = async () => {
+      if (!canAskToday()) return;
+      const text = inputBox.value.trim();
+      if (!text) return alert("Please enter something.");
+
+      outputBox.value = "Processing...";
+
+      if (text.toLowerCase().startsWith("define")) {
+        const word = text.split(" ")[1];
+        const url = `https://www.dictionaryapi.com/api/v3/references/collegiate/json/${word}?key=${merriamKey}`;
+        const res = await fetch(url);
+        const data = await res.json();
+        const def = data[0]?.shortdef?.[0] || "No definition found.";
+        outputBox.value = def;
+        speakText(def);
+      } else {
+        const res = await fetch("https://openrouter.ai/api/v1/chat/completions", {
+          method: "POST",
+          headers: {
+            "Authorization": `Bearer ${openRouterKey}`,
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify({
+            model: "mistralai/mistral-7b-instruct",
+            messages: [{ role: "user", content: text }]
+          })
+        });
+
+        const json = await res.json();
+        const aiText = json.choices?.[0]?.message?.content || "Sorry, no response.";
+        outputBox.value = aiText;
+        speakText(aiText);
+      }
+    };
+
+    let recognition;
+    micOn.onclick = () => {
+      recognition = new (window.SpeechRecognition || window.webkitSpeechRecognition)();
+      recognition.lang = 'en-US';
+      recognition.start();
+
+      recognition.onresult = (event) => {
+        inputBox.value = event.results[0][0].transcript;
+      };
+
+      recognition.onerror = (e) => {
+        console.error("Speech Recognition Error", e);
+      };
+    };
+
+    micOff.onclick = () => {
+      if (recognition) recognition.stop();
+    };
+  </script>
+
+</body>
+</html>

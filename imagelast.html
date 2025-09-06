@@ -1,0 +1,1022 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Speaking Practice Tool</title>
+  
+<style>
+    body {
+      background-color: #ffffff;
+      font-family: Arial, sans-serif;
+      text-align: center;
+      padding-top: 50px;
+    }
+
+    h1 {
+      font-size: 36px;
+      color: #333333;
+      margin-bottom: 5px;
+    }
+
+    p {
+      font-size: 18px;
+      color: #666666;
+      margin-bottom: 60px;
+    }
+
+    .button-container {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 20px;
+    }
+
+    .row-gap {
+      margin-bottom: 40px;
+    }
+
+    .dashboard-button {
+      background: linear-gradient(to bottom, #333333, #808080);
+      color: white;
+      padding: 15px 30px;
+      font-size: 18px;
+      font-weight: bold;
+      border: none;
+      border-radius: 20px;
+      box-shadow: 
+        inset 0 -3px 8px rgba(255, 255, 255, 0.4),
+        0 6px 15px rgba(0, 0, 0, 0.6);
+      width: 240px;
+      height: 70px;
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.3s ease;
+    }
+
+    .dashboard-button:hover {
+      box-shadow:
+        inset 0 -3px 8px rgba(255, 255, 255, 0.6),
+        0 8px 20px rgba(0, 0, 0, 0.8);
+      transform: translateY(-2px);
+    }
+
+    .full-width {
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      margin-top: 20px;
+    }
+</style>
+
+</head>
+<body>
+  <h1>Speak About the Image</h1>
+  <button class="dashboard-button" onclick="showRandomImage()">Show Image</button>
+  <div id="imageContainer"></div>
+  <button class="dashboard-button" onclick="toggleText()" id="toggleBtn" style="display: none;">Show Answer</button>
+  <div id="textContainer"></div>
+
+  <script>
+    const data = [
+      {
+        image: "media/apple.jpg",
+        text: `This is an image of a red apple. Apples are one of the most commonly consumed fruits in the world.
+They are rich in vitamins, especially Vitamin C, and are often associated with good health.
+An apple a day keeps the doctor away, as the saying goes.
+This apple appears fresh, with a shiny red skin and a smooth texture.
+It is probably sweet and juicy, possibly from a variety like Fuji or Red Delicious.
+Apples are used in a variety of ways—eaten raw, cooked in pies, or juiced.
+They symbolize knowledge, health, and temptation in many cultures.
+The apple also played a role in Isaac Newton's discovery of gravity.
+In education, the apple is often given to teachers as a token of appreciation.
+This image could be used in lessons about healthy eating or food vocabulary.
+From a language perspective, it gives you a chance to describe color, shape, and texture.
+You could say the apple is round, firm, shiny, and red.
+You might talk about its flavor—sweet, slightly tangy, refreshing.
+You can also talk about its uses—baking, snacking, juicing, or even as decoration.
+Discuss where apples are grown—like the US, China, or Europe.
+Mention their nutritional value and how they help digestion.
+Bring in idioms or phrases like “the apple of my eye” or “bad apple.”
+Use this opportunity to speak about seasons—apples are harvested in the fall.
+Talk about your own experiences with apples: eating one daily, picking them from trees, etc.
+This text is a guideline—you can expand, personalize, and improve it with your own ideas.`
+      },
+{
+image: "media/bicycle.jpg",
+text: `Bicycles are one of the simplest and most effective modes of transportation.
+They run on human power and consist of two wheels, a frame, pedals, and handlebars.
+People use bicycles for commuting, exercise, and fun.
+Cycling is eco-friendly and helps reduce pollution.
+Many children learn balance and independence through biking.
+Mountain bikes are designed for rough terrains.
+Road bikes are fast and lightweight for city or highway travel.
+Cyclists must follow traffic rules like any other vehicle.
+In many countries, bicycles are more common than cars.
+Wearing helmets is essential for safety.
+Some cities have special lanes for bikes.
+There are also bicycle-sharing systems in many modern cities.
+Cycling improves cardiovascular health and leg strength.
+It's also a popular Olympic sport.
+Biking in nature can be calming and refreshing.
+Riding a bike with friends builds memories.
+Cyclists often wear bright clothes to be visible.
+There are bicycles for all ages and sizes.
+Electric bicycles are gaining popularity too.
+A bicycle is not just transport—it’s a lifestyle.`
+},
+{
+image: "media/umbrella.jpg",
+text: `An umbrella is a device used to protect people from rain or sun.
+It consists of a collapsible canopy mounted on a central rod.
+Umbrellas come in many colors, shapes, and sizes.
+They are common accessories during the rainy season.
+Some people also use them for shade in summer.
+The word “umbrella” comes from the Latin “umbra,” meaning shade.
+There are automatic umbrellas that open with a button.
+Children love umbrellas with cartoon characters.
+Transparent umbrellas are trendy and modern.
+In some cultures, umbrellas symbolize protection and status.
+In Japan, paper umbrellas are part of tradition.
+A broken umbrella in the wind is a funny sight.
+Umbrella etiquette matters in crowded places.
+They are often kept in stands at building entrances.
+Folding umbrellas are easier to carry in bags.
+They are also used in photoshoots and fashion shows.
+Large umbrellas are used on beaches or patios.
+Sharing an umbrella is a sign of kindness.
+Umbrellas can be customized for branding.
+It’s a simple yet elegant invention.`
+},
+{
+image: "media/mirror.png",
+text: `A mirror is a surface that reflects light to show an image.
+Most mirrors are made of glass with a metallic coating.
+We use mirrors to see ourselves and our surroundings.
+They are found in homes, cars, shops, and even space telescopes.
+Mirrors help us groom, apply makeup, and dress neatly.
+In cars, rearview mirrors help us drive safely.
+Convex mirrors are used in traffic for a wider view.
+Some mirrors are decorative and come with ornate frames.
+Funhouse mirrors distort reflections and make us laugh.
+Mirrors are used in scientific instruments and experiments.
+They play a key role in optics and laser technology.
+In art and symbolism, mirrors often represent truth or self-awareness.
+In stories, they are magical portals or tools for reflection.
+Smart mirrors now have touchscreens and built-in lighting.
+Some mirrors are heated to prevent fog in bathrooms.
+Mirrors can make small rooms look bigger.
+They can be shaped round, square, or any custom form.
+Mirrors must be cleaned carefully to avoid scratches.
+One mirror can change the style of a room.
+A mirror not only shows your face—it reflects your day.`
+},
+{
+image: "media/balloon.jpg",
+text: `A balloon is a flexible bag filled with air or gas.
+Balloons are often made from latex or foil.
+They are used in parties, events, and celebrations.
+Helium-filled balloons float in the air.
+Balloons come in many shapes—hearts, stars, animals, and letters.
+Children love playing with balloons.
+They add color and joy to any space.
+Some balloons are used in science, like weather balloons.
+Hot air balloons carry people into the sky.
+Balloon rides offer stunning views and peaceful silence.
+Balloon twisting is an art form for entertainers.
+You can write messages on balloons for gifts.
+They are popular on birthdays and anniversaries.
+Too much sun or pressure can burst a balloon.
+Balloon races are fun community events.
+There are also giant balloons in holiday parades.
+Some balloons are biodegradable to reduce pollution.
+Balloons remind us of joy and celebration.
+Releasing balloons in the sky is emotional but not eco-friendly.
+Balloons bring a smile, even to adults.`
+},
+{
+image: "media/clock.jpg",
+text: `A clock is a device that measures and displays time.
+Clocks can be analog or digital.
+They are found everywhere—homes, offices, phones, and schools.
+Timekeeping helps us organize our day.
+An analog clock has numbers and hands that rotate.
+Digital clocks show time in numbers like 12:45.
+The ticking sound of a clock can be relaxing.
+Clocks remind us how precious time is.
+There are alarm clocks that wake us up.
+Some clocks have radios or music settings.
+Grandfather clocks are tall and elegant with pendulums.
+In public squares, tower clocks mark important buildings.
+Wristwatches are small clocks worn on the hand.
+Smartwatches combine time with technology.
+Time zones make global clocks different.
+In stories, clocks often symbolize urgency or fate.
+The concept of time travel fascinates many people.
+Clocks can be part of art and décor.
+Without clocks, life would be disorganized.
+A clock teaches more than time—it teaches discipline.`
+},
+{
+image: "media/pencil.jpg",
+text: `A pencil is a tool used for writing and drawing.  
+It has a wooden body with a graphite core.  
+You can sharpen a pencil when it gets dull.  
+Pencils come in different hardness levels.  
+Artists use special pencils for shading.  
+Children use pencils in school.  
+Mistakes made by pencil can be erased.  
+Mechanical pencils don’t need sharpening.  
+Colored pencils are used for art.  
+Pencils are light and easy to carry.  
+The first drafts are often written in pencil.  
+Pencils leave a soft, gray mark.  
+They help in sketching, solving math, and doodling.  
+A pencil case keeps them organized.  
+Many people prefer pencils over pens.  
+You can draw lightly or press for darker lines.  
+Using a pencil helps improve handwriting.  
+Old pencils often have bite marks.  
+A pencil represents ideas and imagination.  
+With a pencil, you can start anything.`
+},
+{
+image: "media/boat.jpg",
+text: `A boat is a small watercraft used for travel or transport.  
+Boats float on rivers, lakes, or seas.  
+They are made from wood, metal, or plastic.  
+Some boats have motors, others need paddles.  
+Fishing boats carry nets and gear.  
+Sailboats use wind to move.  
+Canoes are narrow and used in calm waters.  
+People ride boats for fun or work.  
+Boats may have oars or sails.  
+Life jackets must be worn on boats.  
+Ferries are big boats that carry people.  
+Boats have been used for centuries.  
+They connect islands and remote villages.  
+Boat races are exciting to watch.  
+Rowing strengthens arms and teamwork.  
+Boats can be rowed alone or with a crew.  
+Sunsets look beautiful from a boat.  
+You can fish or relax on a boat.  
+A boat is freedom on water.  
+It takes you where roads cannot.`
+},
+{
+image: "media/table.jpg",
+text: `A table is a flat surface supported by legs.  
+We use tables for eating, working, and writing.  
+Dining tables bring families together.  
+Office tables hold computers and papers.  
+Study tables help with learning.  
+Tables come in wood, glass, or metal.  
+They can be round, square, or rectangular.  
+Some tables have drawers for storage.  
+Folding tables are used in events.  
+Tables are part of every household.  
+Tablecloths protect and decorate tables.  
+Kids use small tables for crafts.  
+Tables should be wiped clean often.  
+You can sit around a table and talk.  
+Tables are used in games like ping-pong.  
+Table manners matter during meals.  
+Tables help us stay organized.  
+They support our daily tasks.  
+A table is more than furniture—it’s connection.  
+At a table, stories are shared.`
+},
+{
+image: "media/fan.jpg",
+text: `A fan is a device that moves air to keep you cool.  
+Fans are used in homes, offices, and shops.  
+They run on electricity.  
+Ceiling fans hang from the roof.  
+Table fans can be moved around.  
+Tower fans are tall and slim.  
+Fans have blades that spin.  
+You can adjust their speed.  
+Some fans rotate to cool more space.  
+In summer, fans are very useful.  
+Exhaust fans remove hot or stale air.  
+Fans are safer with protective covers.  
+They save more energy than air-conditioners.  
+Hand fans are used in some cultures.  
+Some fans come with remote controls.  
+Fans make a humming noise when running.  
+They help dry clothes indoors.  
+Fans come in different colors and sizes.  
+They are easy to clean.  
+A fan is your breeze on hot days.`
+},
+{
+image: "media/suitcase.jpg",
+text: `A suitcase is a bag used for carrying belongings during travel.  
+It usually has wheels and a handle.  
+Suitcases come in various sizes and colors.  
+They help organize clothes, shoes, and toiletries.  
+People pack carefully before a trip.  
+Some suitcases are soft, others are hard-shell.  
+Locks keep suitcases safe.  
+Travel tags show ownership.  
+Airport security may check suitcases.  
+Packing cubes help keep things tidy.  
+Small suitcases fit in plane cabins.  
+Big suitcases are checked in.  
+Children have cartoon-themed suitcases.  
+Some suitcases are expandable.  
+Old suitcases tell stories of adventures.  
+Lost luggage can cause problems.  
+Suitcases make travel more convenient.  
+They are a traveler’s best companion.  
+Every suitcase has a journey.  
+A suitcase carries your world.`
+},
+{
+image: "media/window.jpg",
+text: `A window is an opening in a wall that lets in light and air.  
+Windows can be opened or closed.  
+They are made from glass and frames.  
+Windows show us the outside world.  
+Curtains or blinds cover windows for privacy.  
+Some windows slide or swing open.  
+A breeze through a window is refreshing.  
+Windows come in different shapes and sizes.  
+Skylights are windows on the roof.  
+Stained glass windows are decorative.  
+Windows help ventilate rooms.  
+Children look out of windows curiously.  
+You can watch the rain from a window.  
+Birds often perch near windows.  
+Window sills hold plants or books.  
+Cleaning windows makes a room brighter.  
+Cracked windows need repair.  
+Computer systems also have "windows."  
+Windows connect us with nature.  
+They frame our everyday views.`
+},
+{
+image: "media/chair.jpg",
+text: `A chair offers us a place to rest.
+It supports our back, legs, and posture.
+Chairs come in many styles and materials.
+From wooden thrones to plastic stools, variety abounds.
+Some are cushioned for extra comfort.
+Office chairs often swivel and roll.
+Rocking chairs are soothing for many.
+Dining chairs are usually part of a set.
+Lounge chairs invite you to relax.
+Armrests add support and ease.
+Folding chairs are handy and portable.
+Recliners let you lean back in luxury.
+Chairs can symbolize authority and status.
+The “hot seat” often means pressure.
+Chairs feature in music, games, and rituals.
+Children love small, colorful ones.
+Some are decorative more than functional.
+A well-made chair improves posture.
+Its absence is instantly noticed.
+A chair is simple, yet essential.`
+},
+{
+image: "media/cloud.jpg",
+text: `Clouds drift lazily across the sky.
+They’re made of tiny water droplets or ice.
+They take on many shapes and forms.
+Cumulus clouds are fluffy and bright.
+Stratus clouds form flat, gray layers.
+Cirrus clouds look wispy and high.
+Clouds bring shade on sunny days.
+They’re essential to the water cycle.
+Rain often falls from dark clouds.
+Thunderclouds flash with lightning and roar.
+Some clouds look like animals or faces.
+They inspire poems, art, and dreams.
+Cloud watching is a peaceful hobby.
+Airplanes fly above most clouds.
+Sunsets often paint clouds in vivid hues.
+Fog is a cloud near the ground.
+Clouds can warn of coming storms.
+In tech, "the cloud" stores our data.
+They change shape constantly, never still.
+Clouds connect earth and sky.`
+},
+{
+image: "media/kite.jpg",
+text: `Kites fly high with the wind's help.
+They’re made of paper, plastic, or fabric.
+A string tethers them to the ground.
+Children love flying kites on windy days.
+They come in many shapes and colors.
+Traditional kites often resemble birds.
+In festivals, skies fill with dancing kites.
+Kite flying is a sport in some places.
+Controlling a kite takes skill and patience.
+Kites can crash if the wind dies.
+They symbolize freedom and joy.
+Some cultures use kites for ceremonies.
+Stunt kites perform tricks in the air.
+Kites appear in stories and songs.
+A tail helps balance and control them.
+They rise, dip, and twist beautifully.
+Homemade kites add a personal touch.
+The higher a kite flies, the smaller it looks.
+A lost kite can get caught in trees.
+Kites let dreams touch the sky.`
+},
+{
+image: "media/shoes.jpg",
+text:`Shoes protect our feet from harm.
+They come in many shapes and sizes.
+Sneakers are great for walking or running.
+Formal shoes shine at events and offices.
+Sandals let feet breathe in summer.
+Boots keep feet warm in winter.
+Heels add height and style.
+Each pair serves a purpose.
+Shoes reflect personal style.
+Sports require specific footwear.
+Hiking shoes support rough terrain.
+Old shoes tell stories of journeys.
+New shoes feel fresh and exciting.
+They’re made of leather, rubber, or fabric.
+Children quickly outgrow their shoes.
+Some people collect shoes as a hobby.
+Shoes can be colorful or plain.
+They often squeak when new.
+Losing a shoe can be frustrating.
+Life’s adventures begin with the right shoes.`
+},
+{
+image: "media/door.jpg",
+text: `A door separates one space from another.
+It opens and closes to grant access.
+Doors can be made of wood or metal.
+They offer privacy and security.
+Some doors are grand and ornate.
+Others are simple and functional.
+They may swing, slide, or fold.
+Front doors welcome us home.
+Back doors often lead to gardens.
+Doors can creak or slam shut.
+Locked doors keep secrets inside.
+Open doors invite people in.
+Glass doors let in light.
+Doors can be painted or carved.
+They feature in stories and metaphors.
+A knock signals someone’s arrival.
+Some doors hide passageways or treasures.
+Automatic doors open with a sensor.
+A door represents choice and opportunity.
+Each door leads to something new.`
+},
+{
+image: "media/candle.jpg",
+text: `A candle glows softly in the dark.
+It’s made of wax and a wick.
+Lighting one adds warmth to a room.
+They’re used in celebrations and rituals.
+Some candles are scented and calming.
+They flicker with the gentlest breeze.
+Candles mark moments of remembrance.
+In power outages, they light our way.
+They can be tall, short, thick, or thin.
+Birthday cakes always feature candles.
+Wishes are made before blowing them out.
+Romantic dinners glow with candlelight.
+Some are shaped like flowers or animals.
+Candles drip wax as they burn.
+Colored candles hold symbolic meanings.
+They appear in religious ceremonies.
+Lanterns often contain candles.
+Olden days relied on candlelight.
+They burn steadily, slowly shrinking.
+A candle shines with quiet dignity.`
+},
+{
+image: "media/flower.jpg",
+text: `A flower is nature’s delicate beauty.
+It blooms with color and fragrance.
+Each one is unique and special.
+Flowers attract bees and butterflies.
+They symbolize love, peace, and joy.
+Roses are symbols of romance.
+Sunflowers turn toward the sun.
+Lilies bloom with elegance.
+Jasmine smells sweet at night.
+Flowers are gifts on special days.
+They’re used in decorations and garlands.
+Bouquets express feelings without words.
+Flowers grow in gardens or wild fields.
+Some last a day, others weeks.
+Petals can be soft or firm.
+They’re often painted or photographed.
+Medicinal herbs also produce flowers.
+They change with seasons and care.
+A blooming flower brings happiness.
+Flowers are Earth’s natural smile.`
+},
+{
+image: "media/sunglasses.jpg",
+text: `Sunglasses shield eyes from the sun.
+They’re stylish and practical accessories.
+Wearing them adds a cool vibe.
+They reduce glare and enhance comfort.
+UV protection guards eye health.
+Some sunglasses are polarized.
+Aviator style is always trendy.
+They come in many shapes and shades.
+Dark lenses can hide emotions.
+Sunglasses are used in sports and travel.
+Some are mirrored and reflective.
+They’re made of plastic or metal.
+Kids wear tiny colorful ones.
+Movie stars often wear them in public.
+You’ll find them on beaches worldwide.
+Some fold or clip onto glasses.
+Losing a pair is common.
+They rest on heads when not worn.
+They complete many outfits.
+Sunglasses are small but powerful.`
+},
+{
+	image: "media/ladder.png",
+text: `A ladder helps us reach new heights.
+It’s made of wood, metal, or plastic.
+Steps lead upward one by one.
+Some fold for easy storage.
+Ladders are used in homes and industries.
+Painters often climb them to reach walls.
+A ladder must be stable to be safe.
+Climbing up gives a view from above.
+Climbing down needs careful balance.
+There are step ladders and extension ladders.
+Firefighters rely on long ladders for rescues.
+In games like snakes and ladders, they bring progress.
+A broken rung can be dangerous.
+Always keep three points of contact.
+Ladders can be symbolic of ambition.
+They feature in dreams of rising.
+Electricians use insulated ladders.
+Library ladders slide along bookshelves.
+They’re often stored in garages or closets.
+A ladder is a path upward.`
+},
+{
+image: "media/cup.jpg",
+text: `A cup holds our favorite drinks.
+It can be ceramic, glass, or plastic.
+Cups come in many sizes and shapes.
+Some have handles for easy gripping.
+Mugs are cups with thicker walls.
+Tea cups are dainty and light.
+Coffee cups are often larger.
+Paper cups are used on the go.
+Measuring cups help in cooking.
+Some cups come with lids.
+Insulated cups keep drinks hot or cold.
+Sippy cups are for toddlers.
+Trophies are sometimes shaped like cups.
+Cupboards are filled with matching sets.
+Personalized cups make great gifts.
+They’re part of daily routines.
+A chipped cup might be a favorite.
+Cups can be plain or decorated.
+They clink in cheers and toasts.
+A cup brings warmth to hands.`
+},
+{
+image: "media/bridge.jpg",
+text: `A bridge connects places over gaps.
+It crosses rivers, valleys, and roads.
+Bridges come in many designs.
+Suspension bridges hang with cables.
+Stone bridges are strong and historic.
+Footbridges are made for pedestrians.
+They symbolize connection and unity.
+Some are short, others span miles.
+Bridges can be scenic spots.
+Vehicles and trains use them daily.
+They rise above water or land.
+Building one requires great engineering.
+They can lift or swing open.
+Old bridges become tourist attractions.
+Under bridges, people often fish.
+Bridges appear in songs and poems.
+Fog often settles around bridges.
+A burning bridge is a lost link.
+They make travel easier and faster.
+A bridge always leads somewhere.`
+},
+{
+image: "media/hat.jpg",
+text: `A hat covers the head with style.
+It protects from sun and cold.
+Caps are common for sports and casual wear.
+Beanies warm us in winter.
+Top hats are formal and tall.
+Cowboy hats suit the wild west.
+Straw hats are worn in summer.
+Hats can show status or role.
+Police and chefs wear distinctive hats.
+Graduation hats mark achievement.
+Some hats are wide and floppy.
+Helmets are hats of protection.
+Berets are soft and artistic.
+Sombreros offer shade in the sun.
+Party hats add fun to celebrations.
+Wizards wear pointed hats in stories.
+A good hat complements the outfit.
+They can be worn tilted or straight.
+People sometimes tip hats in greeting.
+A hat adds flair to fashion.`
+},
+{
+	image: "media/bell.jpg",
+text: `bell rings with a clear sound.
+It’s used to signal or celebrate.
+Church bells chime for ceremonies.
+School bells mark time for classes.
+Doorbells announce a visitor’s arrival.
+Handbells are small and musical.
+Some bells hang on animals.
+Temple bells are rung in prayers.
+Big bells need strong frames.
+Ships use bells for alerts.
+The sound varies with size and shape.
+Bells are cast from metal.
+Wind chimes are gentle bells.
+Cowbells clang in mountain pastures.
+Alarm bells signal danger or warning.
+Santa’s sleigh is said to jingle.
+Bells can summon people or pets.
+Their ring echoes in silence.
+Old bells often have inscriptions.
+A bell calls attention gracefully.`
+},
+{
+image: "media/soap.jpg",
+text: `Soap keeps us clean and fresh.
+It washes away dirt and germs.
+Bar soaps are classic and solid.
+Liquid soaps come in pumps.
+Foaming soaps feel soft and light.
+Soap comes in many scents.
+Some soaps are moisturizing.
+Antibacterial soaps fight infections.
+Natural soaps use plant oils.
+Colorful soaps decorate bathrooms.
+Children love shaped soaps.
+Soap bubbles form while scrubbing.
+It lathers with water easily.
+Soap is essential for hygiene.
+Doctors wash with medical soap.
+Hotels give mini soap bars.
+Handmade soaps are popular gifts.
+Soap has been used for centuries.
+Washing hands is a daily habit.
+Soap makes the world a little cleaner.`
+},
+{
+image: "media/brush.jpg",
+text: `A brush has bristles for many tasks.
+We use it to paint or clean.
+Toothbrushes care for our teeth.
+Hairbrushes untangle and style hair.
+Paintbrushes apply color with care.
+Cleaning brushes scrub tough stains.
+Makeup brushes add beauty touches.
+Bristles can be soft or stiff.
+Handles vary in size and shape.
+Artists love their favorite brushes.
+A good brush gives better results.
+Brushes are used on pets too.
+They help remove dust from corners.
+Different brushes serve different needs.
+Brush strokes create texture in art.
+Natural or synthetic bristles are used.
+New brushes feel satisfying to use.
+Over time, they wear out.
+A brush in hand is power.
+It’s a tool of precision and care.`
+},
+{
+image: "media/bottle.jpg",
+text: `A bottle stores liquids safely.
+It can be made of plastic, glass, or metal.
+Water bottles keep us hydrated.
+Milk, juice, and soda come in bottles.
+Some bottles have caps, some corks.
+Refillable bottles reduce waste.
+Baby bottles have nipples for feeding.
+Perfume bottles are often decorative.
+Oil bottles pour smoothly when cooking.
+Medicine bottles are labeled and sealed.
+Bottles clink softly in a crate.
+A message in a bottle is mysterious.
+Wine bottles are dark and elegant.
+Sports bottles often have a spout.
+Insulated bottles keep drinks hot or cold.
+Miniature bottles are fun collectibles.
+Some bottles have measurement marks.
+Old bottles are found in antique shops.
+Breaking a bottle makes a sharp sound.
+A bottle is both storage and story.`
+},
+{
+image: "media/leaf.jpg",
+text: `A leaf grows from the stem of a plant.
+It catches sunlight for photosynthesis.
+Leaves are green, broad, and varied.
+They can be smooth or jagged.
+Autumn turns leaves red and gold.
+Some trees shed leaves yearly.
+Others keep them all year.
+Leaves rustle softly in the wind.
+They provide shade and shelter.
+Some are large like banana leaves.
+Others are tiny and delicate.
+Medicinal plants use leaves for healing.
+Leaves are homes to tiny insects.
+They decorate drawings and crafts.
+Pressed leaves are kept in books.
+The lotus leaf repels water.
+In nature, leaves signal seasons.
+Falling leaves create a carpet.
+Each leaf has veins and shape.
+A leaf is nature’s art.`
+},
+{
+image: "media/drum.jpg",
+text: `A drum beats with rhythmic sound.
+It’s used in music and celebration.
+Drums come in many sizes.
+Hand drums are struck with palms.
+Drumsticks hit snare and bass drums.
+They’re key in bands and orchestras.
+Marching drums echo in parades.
+African drums tell stories in rhythm.
+Drummers set the pace for dancers.
+Some drums are electronic now.
+A heartbeat is like nature’s drum.
+Tribal drums are sacred instruments.
+Kids love toy drums and noise.
+Drums are used in ceremonies.
+The beat energizes or soothes.
+Drums can sound deep or sharp.
+They unite people in rhythm.
+Drum circles create community.
+Practicing drums takes timing.
+A drumbeat moves both heart and foot.`
+},
+{
+image: "media/rock.jpg",
+text: `A rock is solid and strong.
+Found on mountains and paths.
+Some are small, others huge.
+They vary in color and shape.
+Rocks make up Earth’s crust.
+They’re used in buildings and art.
+Pebbles are tiny smooth rocks.
+Boulders block roads or trails.
+Rocks are millions of years old.
+They tell stories of the Earth.
+Fossils are found in rocks.
+Some shine like crystals inside.
+Skipping rocks across water is fun.
+Rocks can mark boundaries.
+They build walls and paths.
+Rocks are tools in nature.
+In games, rocks beat scissors.
+Kids collect interesting stones.
+A rock stands for strength.
+Even time wears down rock.`
+},
+{
+image: "media/map.jpg",
+text: `A map shows places and directions.
+It helps us find our way.
+Maps can be of land or sea.
+Road maps guide drivers.
+Treasure maps are fun in stories.
+World maps show all countries.
+Some maps are digital now.
+They have symbols and legends.
+Maps need north arrows.
+Topographic maps show height.
+Weather maps show storms.
+Old maps are full of art.
+Globes are maps in 3D.
+Maps can be folded or rolled.
+They guide hikers in forests.
+City maps list all roads.
+Satellite maps show real images.
+Maps are made with surveys.
+A map connects people to places.
+It’s a tool of exploration.`
+},
+{
+	image: "media/rope.jpg",
+text: `A rope is strong and flexible.
+Made of fibers twisted together.
+Used to pull, tie, or hold.
+Climbers use ropes for safety.
+Ships are docked using thick ropes.
+Ropes come in different sizes.
+Jump ropes are for play and fitness.
+Ropes can lift heavy loads.
+Knots are tied using ropes.
+Cowboys swing lassos from ropes.
+Ropes can be made of jute, nylon, or hemp.
+Tug of war uses a thick rope.
+Ropes hang swings from trees.
+Ropes form bridges in forests.
+They’re used in sailing and camping.
+A rope can measure distance.
+Ropes may fray over time.
+Firefighters slide down ropes.
+They’re tools of strength and balance.
+A rope is dependable and simple.`
+},
+{
+image: "media/envelope.jpg",
+text: `An envelope holds a letter inside.
+It’s made of paper, usually rectangular.
+It hides and protects the message.
+Used for mails and invitations.
+Envelopes come in many sizes.
+Some have windows for addresses.
+They seal with glue or stickers.
+Stamps are stuck in the corner.
+Mailboxes collect envelopes daily.
+Colorful ones suit special occasions.
+Envelopes hold money gifts.
+Some are lined for extra care.
+They can be plain or decorated.
+A torn envelope reveals surprise.
+Confidential letters are marked on them.
+Opening one feels exciting.
+Business envelopes are formal.
+Wedding cards come in elegant envelopes.
+An envelope starts a conversation.
+It’s a wrapper of thoughts and words.`
+},
+{
+image: "media/ladder.jpg",
+text: `A ladder helps us reach high places.
+It has steps called rungs.
+Ladders can be wooden or metal.
+They lean against walls or stand alone.
+Painters use ladders to reach ceilings.
+Firefighters carry long ladders.
+Some ladders fold for storage.
+They must stand on solid ground.
+Climbing requires careful balance.
+Extension ladders reach tall roofs.
+Step ladders are short and handy.
+Each rung brings you higher.
+Old ladders may creak under weight.
+Some jobs need safety harnesses.
+A ladder symbolizes progress.
+In stories, ladders reach dreams.
+They’re tools of access and effort.
+Even trees have natural ladders.
+With a ladder, nothing’s out of reach.
+It connects ground to sky.`
+},
+{
+image: "media/shell.jpg",
+text: `shell protects what’s inside.
+Found on beaches, near the sea.
+They’re homes for tiny creatures.
+Shells come in many shapes.
+Some spiral, some are flat.
+They can be smooth or ridged.
+Children collect shells in buckets.
+They’re used for decoration.
+Shells whisper the sound of waves.
+They break easily if stepped on.
+Pearls form in certain shells.
+Shells are made of calcium.
+Crabs and snails live inside.
+Old shells tell sea stories.
+Some are colorful and shiny.
+Shells are symbols of the ocean.
+They’re found in sand and tide.
+Each shell is unique in form.
+Nature’s art lies in every shell.
+Shells are ocean’s tiny treasure.`
+},
+{
+	image: "media/glove.jpg",
+text: `A glove covers your hand.
+It keeps fingers warm or safe.
+Worn in winter, kitchens, or labs.
+Some gloves are leather and stylish.
+Others are rubber and waterproof.
+Surgical gloves are thin and sterile.
+Gloves come in pairs.
+Each hand has its fit.
+Boxers wear padded gloves.
+Welders wear heat-proof gloves.
+Gloves can be fingerless too.
+Magic gloves light up at night.
+Drivers use gloves for grip.
+Cleaning gloves protect from chemicals.
+Garden gloves keep hands clean.
+Some gloves fit tight, others loose.
+They shield us from dirt and cold.
+Old gloves soften with time.
+A handshake with gloves feels formal.
+Gloves are both tool and fashion.`
+},
+{
+image: "media/basket.png",
+text: `A basket holds things together.
+Made of wicker, plastic, or cloth.
+Used for shopping or picnics.
+Fruit baskets are full of color.
+Laundry baskets carry clothes.
+Easter baskets hide eggs.
+Baskets can hang from bikes.
+Weaving a basket is an art.
+They come in many sizes.
+Handles make them easy to carry.
+Some are round, some are square.
+Gift baskets have goodies inside.
+They sit in homes or markets.
+Strong baskets last for years.
+They help organize spaces.
+Baskets catch balls in sports.
+Flowers are arranged in baskets.
+Each basket has a purpose.
+Baskets are timeless and handy.
+They gather, carry, and present.`
+},
+{
+image: "media/bell.jpg",
+text: `A bell rings with a clear sound.
+It signals time or alerts.
+Church bells echo across towns.
+School bells mark classes.
+Handbells are small and musical.
+Big bells hang in towers.
+Doorbells ring for visitors.
+Cowbells jingle on animals.
+Bells are made of metal.
+They have clappers inside.
+Wind chimes are tiny bells.
+Bells start or stop ceremonies.
+They’re symbols of celebration.
+Bells warn or welcome.
+Temple bells call for prayer.
+Each bell has its own tone.
+Ringing a bell brings attention.
+Some bells are decorative.
+A bell’s chime lingers in air.
+Bells bring sound to silence.`
+},
+{
+image: "media/jar.jpg",
+text: `A jar holds things safely inside.
+Made of glass or plastic.
+Jars store food, coins, or spices.
+They come with tight lids.
+Jam jars sit in kitchens.
+Pickles stay fresh in jars.
+Transparent jars show contents clearly.
+Some jars are tall and slim.
+Others are short and wide.
+Mason jars are used for canning.
+Decorative jars light up rooms.
+They preserve and display.
+Cookie jars tempt children.
+Jars can be reused creatively.
+Coins clink inside money jars.
+Opening a sealed jar takes strength.
+Jars keep air and bugs out.
+They’re part of every household.
+A jar is simple but useful.
+It’s a container of convenience.`
+}
+    ];
+
+    function showRandomImage() {
+      const index = Math.floor(Math.random() * data.length);
+      const item = data[index];
+      document.getElementById("imageContainer").innerHTML =
+        `<img src="${item.image}" alt="Practice Image" width="300"/>`;
+      document.getElementById("textContainer").textContent = item.text;
+      document.getElementById("textContainer").style.display = "none";
+      document.getElementById("toggleBtn").style.display = "inline-block";
+    }
+
+    function toggleText() {
+      const textDiv = document.getElementById("textContainer");
+      textDiv.style.display = textDiv.style.display === "none" ? "block" : "none";
+      document.getElementById("toggleBtn").textContent =
+        textDiv.style.display === "none" ? "Show Answer" : "Hide Answer";
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>AI Trainer - Fullscreen Background</title>
+  <style>
+    body {
+      background-color: #ffffff;
+      font-family: Arial, sans-serif;
+      text-align: center;
+      margin: 0;
+      padding: 0;
+      overflow: hidden;
+    }
+
+    h1 {
+      font-size: 36px;
+      color: #ffffff;
+      text-shadow: 2px 2px 4px #000;
+      margin-top: 20px;
+      z-index: 10;
+      position: relative;
+    }
+
+    .dashboard-button {
+      background: linear-gradient(to bottom, #333333, #808080);
+      color: white;
+      padding: 8px 16px;
+      font-size: 14px;
+      font-weight: bold;
+      border: none;
+      border-radius: 12px;
+      box-shadow:
+        inset 0 -2px 6px rgba(255, 255, 255, 0.4),
+        0 4px 10px rgba(0, 0, 0, 0.5);
+      width: 160px;
+      margin: 6px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .dashboard-button:hover {
+      box-shadow:
+        inset 0 -2px 6px rgba(255, 255, 255, 0.6),
+        0 6px 15px rgba(0, 0, 0, 0.7);
+      transform: translateY(-1px);
+    }
+
+    #aiVideo {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      object-fit: cover;
+      z-index: -1;
+    }
+
+    #learnerVideo {
+      width: 200px;
+      height: 150px;
+      border-radius: 10px;
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      z-index: 10;
+      border: 2px solid #fff;
+    }
+
+    #status {
+      color: white;
+      font-size: 18px;
+      font-weight: bold;
+      text-shadow: 1px 1px 3px black;
+      margin: 20px auto;
+      z-index: 10;
+      position: relative;
+      max-width: 90%;
+      word-wrap: break-word;
+    }
+
+    .button-container {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 10;
+    }
+  </style>
+</head>
+<body>
+  <video id="aiVideo" src="/media/AI.mp4" muted autoplay></video>
+  <video id="learnerVideo" autoplay muted playsinline></video>
+
+  <h1>Talk to Your AI Trainer</h1>
+
+  <div class="button-container">
+    <button class="dashboard-button" onclick="startConversation()">Start Talking</button>
+    <button class="dashboard-button" onclick="stopConversation()">Stop</button>
+    <button class="dashboard-button" onclick="downloadTranscript()">Download Transcript</button>
+    <button class="dashboard-button" onclick="clearStatus()">Clear</button>
+  </div>
+
+  <div id="status"></div>
+
+  <script>
+    const transcript = [];
+    let recognition;  // global recognition instance
+    let utterance;    // global utterance instance
+
+    function saveTurn(role, text) {
+      transcript.push({ role, text, time: new Date().toISOString() });
+    }
+
+    function downloadTranscript() {
+      const blob = new Blob([JSON.stringify(transcript, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "chat_transcript.json";
+      a.click();
+    }
+
+    function clearStatus() {
+      document.getElementById('status').innerText = '';
+    }
+
+    navigator.mediaDevices.getUserMedia({ video: true, audio: false })
+      .then(stream => {
+        document.getElementById('learnerVideo').srcObject = stream;
+      })
+      .catch(err => {
+        console.error('Camera error:', err);
+        alert('Please allow camera access');
+      });
+
+    
+    function canStartChat() {
+      const today = new Date().toISOString().split('T')[0];
+      const data = JSON.parse(localStorage.getItem("chatUsage") || "{}");
+
+      if (data.date !== today) {
+        data.date = today;
+        data.count = 0;
+      }
+
+      if (data.count >= 5) {
+        alert("You've reached your daily limit of 5 video chats. Please upgrade to continue.");
+        return false;
+      }
+
+      data.count += 1;
+      localStorage.setItem("chatUsage", JSON.stringify(data));
+      return true;
+    }
+
+
+    async function startConversation() {
+      if (!canStartChat()) return;
+      const status = document.getElementById('status');
+      const aiVideo = document.getElementById('aiVideo');
+      recognition = new (window.SpeechRecognition || window.webkitSpeechRecognition)();
+      recognition.lang = 'en-US';
+      recognition.interimResults = false;
+
+      status.innerText = 'Listening...';
+      recognition.start();
+
+      recognition.onresult = async (event) => {
+        const userInput = event.results[0][0].transcript;
+        status.innerText = 'Thinking...';
+        saveTurn("user", userInput);
+
+        const aiReply = await getAIResponse(userInput);
+        status.innerText = 'AI: ' + aiReply;
+        saveTurn("ai", aiReply);
+
+        aiVideo.play();
+        speak(aiReply, () => {
+          aiVideo.pause();
+          aiVideo.currentTime = 0;
+        });
+      };
+
+      recognition.onerror = (event) => {
+        status.innerText = 'Recognition error: ' + event.error;
+      };
+    }
+
+    function speak(text, callback) {
+      utterance = new SpeechSynthesisUtterance(text);
+      utterance.lang = 'en-US';
+      utterance.pitch = 1;
+      utterance.rate = 1;
+      utterance.volume = 1;
+      utterance.onend = callback;
+      speechSynthesis.speak(utterance);
+    }
+
+    async function getAIResponse(userInput) {
+      const response = await fetch("https://openrouter.ai/api/v1/chat/completions", {
+        method: "POST",
+        headers: {
+          "Authorization": "Bearer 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",
+          "HTTP-Referer": "http://localhost",
+          "X-Title": "Live AI Trainer",
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+          model: "openai/gpt-3.5-turbo",
+          messages: [{ role: "user", content: userInput }]
+        })
+      });
+
+      const data = await response.json();
+      return data.choices[0].message.content;
+    }
+
+    // Stop button functionality:
+    function stopConversation() {
+      const status = document.getElementById('status');
+      if (recognition) {
+        recognition.abort();
+        recognition = null;
+      }
+      if (utterance) {
+        speechSynthesis.cancel();
+        utterance = null;
+      }
+      status.innerText = 'Stopped.';
+      const aiVideo = document.getElementById('aiVideo');
+      aiVideo.pause();
+      aiVideo.currentTime = 0;
+    }
+  </script>
+</body>
+</html>

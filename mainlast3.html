@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>WELLSPOKN SPOKEN ENGLISH STUDIO</title>
+  <style> 
+    body {
+      background-color: #ffffff;
+      font-family: Arial, sans-serif;
+      text-align: center;
+      padding-top: 50px;
+    }
+
+    h1 {
+      font-size: 36px;
+      color: #333333;
+      margin-bottom: 40px; /* Increased gap below title */
+    }
+
+    .button-container {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 20px;
+    }
+
+    .row-gap {
+      margin-bottom: 40px;
+    }
+
+    .dashboard-button {
+      background: linear-gradient(to bottom, #333333, #808080);
+      color: white;
+      padding: 15px 30px;
+      font-size: 18px;
+      font-weight: bold;
+      border: none;
+      border-radius: 20px;
+      box-shadow: 
+        inset 0 -3px 8px rgba(255, 255, 255, 0.4),
+        0 6px 15px rgba(0, 0, 0, 0.6);
+      width: 240px;
+      height: 70px;
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.3s ease;
+    }
+
+    .dashboard-button:hover {
+      box-shadow:
+        inset 0 -3px 8px rgba(255, 255, 255, 0.6),
+        0 8px 20px rgba(0, 0, 0, 0.8);
+      transform: translateY(-2px);
+    }
+
+    input, textarea {
+      width: 80%;
+      padding: 15px;
+      font-size: 16px;
+      margin: 30px auto; /* Increased space around input */
+      display: block;
+      border: 1px solid #ccc;
+      border-radius: 10px;
+    }
+
+    textarea {
+      height: 120px;
+    }
+
+    #logo-container {
+      width: 150px;
+      margin: 0 auto 30px; /* Added bottom margin for spacing */
+      animation: spinMove 5s linear infinite;
+    }
+
+    @keyframes spinMove {
+      0% { transform: rotate(0deg) translateX(0px); }
+      50% { transform: rotate(180deg) translateX(20px); }
+      100% { transform: rotate(360deg) translateX(0px); }
+    }
+  </style>
+</head>
+<body>
+
+  <h1>WELLSPOKN  SPOKEN ENGLISH STUDIO</h1>
+
+  <!-- Rotating Logo -->
+  <div id="logo-container" class="row-gap">
+    <img src="media/wellspokn.jpg" width="150">
+  </div>
+
+  <!-- Input Box -->
+  <input id="userInput" type="text" placeholder="Type your question or say 'define apple'">
+
+  <!-- ASK, CLEAR & STOP Buttons -->
+  <div class="button-container row-gap">
+    <button id="clearButton" class="dashboard-button">CLEAR</button>
+    <button id="askButton" class="dashboard-button">ASK ME</button>
+    <button id="stopButton" class="dashboard-button">STOP</button>
+  </div>
+
+  <!-- Output Box -->
+  <textarea id="output" readonly placeholder="AI will respond here..."></textarea>
+
+  <!-- MIC ON & OFF Buttons -->
+  <div class="button-container row-gap">
+    <button id="micOn" class="dashboard-button">Mic ON</button>
+    <button id="micOff" class="dashboard-button">Mic OFF</button>
+  </div>
+
+  <script>
+    const askButton = document.getElementById('askButton');
+    const stopButton = document.getElementById('stopButton');
+    const micOn = document.getElementById('micOn');
+    const micOff = document.getElementById('micOff');
+    const clearButton = document.getElementById('clearButton');
+    const outputBox = document.getElementById('output');
+    const inputBox = document.getElementById('userInput');
+
+    const openRouterKey = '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';
+    const deepgramKey = '5c22607088a9602c3cb254b64738617d0a9ec628';
+    const merriamKey = 'c457a872-2ae5-4617-ab15-b153a0a9b54d';
+
+    let currentAudio = null;
+
+    async function speakText(text) {
+      const res = await fetch("https://api.deepgram.com/v1/speak?model=aura-asteria-en", {
+        method: "POST",
+        headers: {
+          "Authorization": `Token ${deepgramKey}`,
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({ text })
+      });
+
+      const blob = await res.blob();
+      const audioUrl = URL.createObjectURL(blob);
+      if (currentAudio) currentAudio.pause();
+      currentAudio = new Audio(audioUrl);
+      currentAudio.play();
+    }
+
+    stopButton.onclick = () => {
+      if (currentAudio) {
+        currentAudio.pause();
+        currentAudio.currentTime = 0;
+      }
+    };
+
+    clearButton.onclick = () => {
+      inputBox.value = "";
+      outputBox.value = "";
+    };
+
+    askButton.onclick = async () => {
+      const text = inputBox.value.trim();
+      if (!text) return alert("Please enter something.");
+
+      outputBox.value = "Processing...";
+
+      if (text.toLowerCase().startsWith("define")) {
+        const word = text.split(" ")[1];
+        const url = `https://www.dictionaryapi.com/api/v3/references/collegiate/json/${word}?key=${merriamKey}`;
+        const res = await fetch(url);
+        const data = await res.json();
+        const def = data[0]?.shortdef?.[0] || "No definition found.";
+        outputBox.value = def;
+        speakText(def);
+      } else {
+        const res = await fetch("https://openrouter.ai/api/v1/chat/completions", {
+          method: "POST",
+          headers: {
+            "Authorization": `Bearer ${openRouterKey}`,
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify({
+            model: "mistralai/mistral-7b-instruct",
+            messages: [{ role: "user", content: text }]
+          })
+        });
+
+        const json = await res.json();
+        const aiText = json.choices?.[0]?.message?.content || "Sorry, no response.";
+        outputBox.value = aiText;
+        speakText(aiText);
+      }
+    };
+
+    let recognition;
+    micOn.onclick = () => {
+      recognition = new (window.SpeechRecognition || window.webkitSpeechRecognition)();
+      recognition.lang = 'en-US';
+      recognition.start();
+
+      recognition.onresult = (event) => {
+        inputBox.value = event.results[0][0].transcript;
+      };
+
+      recognition.onerror = (e) => {
+        console.error("Speech Recognition Error", e);
+      };
+    };
+
+    micOff.onclick = () => {
+      if (recognition) recognition.stop();
+    };
+  </script>
+
+</body>
+</html>

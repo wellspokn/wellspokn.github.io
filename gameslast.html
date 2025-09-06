@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Stories & Games</title>
+  <style>
+    body {
+      background-color: #ffffff;
+      font-family: Arial, sans-serif;
+      text-align: center;
+      padding-top: 50px;
+    }
+
+    h1 {
+      font-size: 36px;
+      color: #333333;
+      margin-bottom: 5px;
+    }
+
+    p {
+      font-size: 18px;
+      color: #666666;
+      margin-bottom: 60px;
+    }
+
+    .button-container {
+      display: flex;
+      justify-content: center;
+      gap: 100px;
+    }
+
+    .column {
+      display: flex;
+      flex-direction: column;
+      gap: 40px;
+    }
+
+    .dashboard-button {
+      background: linear-gradient(to bottom, #333333, #808080);
+      color: white;
+      padding: 15px 30px;
+      font-size: 18px;
+      font-weight: bold;
+      border: none;
+      border-radius: 20px;
+      box-shadow:
+        inset 0 -3px 8px rgba(255, 255, 255, 0.4),
+        0 6px 15px rgba(0, 0, 0, 0.6);
+      width: 240px;
+      height: 70px;
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.3s ease;
+    }
+
+    .dashboard-button:hover {
+      box-shadow:
+        inset 0 -3px 8px rgba(255, 255, 255, 0.6),
+        0 8px 20px rgba(0, 0, 0, 0.8);
+      transform: translateY(-2px);
+    }
+
+    .full-width {
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      margin-top: 60px;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Stories & Games</h1>
+  <p>Choose from the games and story sets below</p>
+
+  <div class="button-container">
+    <!-- Left Column -->
+    <div class="column">
+      <button class="dashboard-button" onclick="location.href='vocabularylast.html'">Match Game</button>
+      <button class="dashboard-button" onclick="location.href='scramblelast.html'">Scramble Game</button>
+      <button class="dashboard-button" onclick="location.href='stories1to10.html'">Stories (1 to 10)</button>
+    </div>
+
+    <!-- Right Column -->
+    <div class="column">
+      <button class="dashboard-button" onclick="location.href='stories11to20.html'">Stories (11 to 20)</button>
+      <button class="dashboard-button" onclick="location.href='stories21to30.html'">Stories (21 to 30)</button>
+      <button class="dashboard-button" onclick="location.href='stories31to40.html'">Stories (31 to 40)</button>
+    </div>
+  </div>
+
+  <!-- Center Bottom Button -->
+  <div class="full-width">
+    <button class="dashboard-button" onclick="location.href='stories41to50.html'">Stories (41 to 50)</button>
+  </div>
+
+</body>
+</html>
